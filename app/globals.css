@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #241a10;
+  --color-parchment: #efe0bd;
+  --color-parchment-dark: #e2cf9e;
+  --color-night: #14100c;
+  --color-night-deep: #0b0908;
+  --color-stone: #2a231a;
+  --color-gold: #c9a24b;
+  --color-gold-bright: #e7c369;
+  --color-maroon: #6d2028;
+  --color-forest: #2f4a3a;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-parchment: var(--color-parchment);
+  --color-parchment-dark: var(--color-parchment-dark);
+  --color-night: var(--color-night);
+  --color-night-deep: var(--color-night-deep);
+  --color-stone: var(--color-stone);
+  --color-gold: var(--color-gold);
+  --color-gold-bright: var(--color-gold-bright);
+  --color-maroon: var(--color-maroon);
+  --color-forest: var(--color-forest);
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-garamond);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-parchment);
+  font-family: var(--font-body), Georgia, serif;
+}
+
+.bg-castle {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201, 162, 75, 0.12), transparent 60%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, var(--color-night) 0%, var(--color-night-deep) 100%);
+}
+
+.bg-parchment-panel {
+  background:
+    radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.25), transparent 55%),
+    linear-gradient(180deg, var(--color-parchment) 0%, var(--color-parchment-dark) 100%);
+  color: var(--color-ink);
+}
+
+.ornate-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-gold);
+}
+.ornate-divider::before,
+.ornate-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+
+.font-display {
+  font-family: var(--font-display), "Times New Roman", serif;
+}
+
+.text-shadow-gold {
+  text-shadow: 0 0 24px rgba(231, 195, 105, 0.35);
+}
+
+.border-gold {
+  border-color: var(--color-gold);
+}
+
+.card-frame {
+  border: 1px solid rgba(201, 162, 75, 0.35);
+  background: linear-gradient(180deg, rgba(42, 35, 26, 0.7), rgba(20, 16, 12, 0.85));
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 8px 30px rgba(0, 0, 0, 0.35);
+}
