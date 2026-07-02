@@ -1,0 +1,16 @@
+export const VILLAGE_RULES: string[] = [
+  "🤝 **Tôn trọng**: Tôn trọng mọi dân làng — cấm xúc phạm, phân biệt, toxic.",
+  "📢 **Spam/Quảng cáo**: Không spam, không quảng cáo server khác.",
+  "🔞 **Nội dung nhạy cảm**: Không chia sẻ nội dung 18+, máu me, chính trị.",
+  "🛡️ **Hack/Cheat**: Không hack/cheat/lợi dụng lỗi trong game — vi phạm là bay màu.",
+  "🔒 **Lừa đảo/Trộm đồ**: Không lừa đảo, không trộm đồ của người khác trong game.",
+  "🗣️ **Chat**: Chat đúng kênh, giữ lời nói văn minh.",
+  "⚖️ **Quyết định cuối**: Quyết định của 👑 Trưởng Làng & 🦉 Phó Làng là quyết định cuối cùng.",
+  "💰 **Giao dịch**: Cấm mua/bán/đổi coin, rank, vật phẩm, tài khoản bằng tiền thật ngoài website chính thức — giao dịch ngoài luồng không được bảo vệ, phát hiện là khóa acc vĩnh viễn.",
+  "⚔️ **PvP & Xây dựng**: PvP/raid chỉ diễn ra trong lãnh thổ phe đã tuyên chiến hoặc war-zone quy định — cấm PvP/phá trong spawn, khu xây tự do và claim chưa bị tuyên chiến.",
+  "🎭 **Nhập vai**: Không metagame và không powergame tại khu vực roleplay.",
+  "🔑 **Tài khoản**: Không chia sẻ, mua bán, hoặc dùng nhiều acc để né ban.",
+  "💬 **Discord**: Luật Làng áp dụng cả trên Discord liên kết.",
+  "💳 **Nạp tiền**: Giao dịch nạp đã hoàn tất không hoàn lại, trừ lỗi hệ thống được staff xác nhận.",
+  "🚫 **Giả mạo**: Cấm mạo danh 👑 Trưởng Làng, 🦉 Phó Làng, hoặc bất kỳ staff nào.",
+];
