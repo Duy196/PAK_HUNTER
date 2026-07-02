@@ -1,48 +1,73 @@
-# PAK_HUNTER
+# Website Server Minecraft Trung Cổ
 
-PAKISTANI NEW NUMBER CLONING TOOL🤘✌
+Website cho server Minecraft chủ đề trung cổ (survival roleplay, xây dựng
+sáng tạo, PvP phe phái, cốt truyện narrative). Xây bằng Next.js (App
+Router) + Supabase, deploy trên Vercel.
 
-````
+**Phase 1 (hiện tại)**: nền tảng tĩnh + đăng nhập Discord. Chưa có thanh
+toán, chưa liên kết tài khoản ingame.
 
-😈 pkg install python
+## Tính năng Phase 1
 
-😈 pkg install python2 openssh
+- Trang chủ giới thiệu server và 4 trụ cột gameplay
+- `/luat-lang` — 14 điều Luật Làng
+- `/trang-thai` — trạng thái online/offline + số người chơi (Server List Ping)
+- Đăng nhập bằng Discord qua Supabase Auth
+- `/tai-khoan` — trang cá nhân sau đăng nhập (tên + avatar Discord)
 
-😈 pkg install git
+## Cài đặt
 
-😈 pip2 install requests lolcat
+```bash
+npm install
+cp .env.example .env.local
+```
 
-😈 pip2 install tqdm
+Điền các biến môi trường trong `.env.local`:
 
-😈 pip2 install mechanize
+| Biến | Mô tả |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL project Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Anon public key của Supabase |
+| `MINECRAFT_SERVER_HOST` | Địa chỉ IP/domain server Minecraft (Java Edition) |
+| `MINECRAFT_SERVER_PORT` | Cổng server, mặc định `25565` |
+| `NEXT_PUBLIC_DISCORD_INVITE_URL` | Link mời Discord (tuỳ chọn) |
 
-👿 git clone https://github.com/Hunter-alamin/PAK_HUNTER
+### Thiết lập Supabase
 
-👿 cd PAK_HUNTER
+1. Tạo project tại [supabase.com](https://supabase.com).
+2. Vào **Authentication → Providers → Discord**, bật provider và điền
+   Client ID / Client Secret lấy từ [Discord Developer Portal](https://discord.com/developers/applications).
+3. Trong Discord Developer Portal, thêm Redirect URI:
+   `https://<project-ref>.supabase.co/auth/v1/callback`.
+4. Chạy migration trong `supabase/migrations/0001_init.sql` (SQL Editor
+   trên dashboard, hoặc `supabase db push` nếu dùng Supabase CLI) để tạo
+   bảng `public.users` và trigger đồng bộ dữ liệu Discord.
+5. Ở **Authentication → URL Configuration**, thêm domain deploy vào
+   danh sách Redirect URLs (kèm `/auth/callback`).
 
-👿 python2 pakhunter.py
+### Đặt tên server
 
-````
+Sửa `SERVER_NAME` / `SERVER_TAGLINE` trong `lib/config.ts`.
 
-AFTER INSTALLING IT RUN IT BY USING THE COMMANDS BELOW👇👇
+## Chạy dev
 
-````
-👿 cd PAK_HUNTER
+```bash
+npm run dev
+```
 
-👿 python2 pakhunter.py
+## Deploy
 
-````
+Deploy trực tiếp lên Vercel, cấu hình các biến môi trường ở trên trong
+phần Project Settings → Environment Variables.
 
-SINGLE COMMAND 
+## Ràng buộc thiết kế bắt buộc (áp dụng mọi phase)
 
-````
-$ pkg install python && pkg install python2 openssh && pkg install git && pip2 install requests lolcat && pip2 install tqdm && pip2 install mechanize && git clone https://github.com/Hunter-alamin/PAK_HUNTER && cd PAK_HUNTER && python2 pakhunter.py
+- Không quy đổi coin/vật phẩm ngược lại thành tiền mặt, thẻ cào, thẻ ngân hàng.
+- Không cho phép giao dịch/trade coin hoặc vật phẩm giữa người chơi.
+- Rank/crate chỉ mang tính cosmetic/tiện ích, không ảnh hưởng cân bằng PvP/kinh tế.
+- Không thiết kế UI crate kiểu casino/quay hũ/rút bài.
 
-````
-# SCREENSHOTS
-Fast Pakistani cracking tool by Hunterboy. 
+## Roadmap
 
-![](https://k.top4top.io/p_2066a2i950.jpg)
-
-# CONTACT WITH  HUNTERBOY ALAMIN IF YOU NEED ANY HELP
-<b>🔰🔰🔰🔰</b> </br></b></br> <br>[[![Github](https://img.shields.io/badge/Github-[HUNTERBOY_ALAMIN]-blue?style=flat-square&logo=GITHUBlogoColor=blue&labelColor=blue)](https://github.com/DevillHunter)] <br> [[![Github](https://img.shields.io/badge/TELEGRAM-[HUNTERBOY_ALAMIN]-red?style=flat-square&logo=TELEGRAMlogoColor=red&labelColor=cyan)](https://t.me/alamin123khan)]<br> [_[![Facebook](https://img.shields.io/badge/Facebook-HUNTERBOY_ALAMIN]-yellow?style=flat-square&logo=facebooklogoColor=green&labelColor=red)](https://www.facebook.com/alaminkhan.60)_]<br><b>🔰🔰🔰🔰
+- **Phase 2**: liên kết tài khoản ingame, coin/kinh tế, thanh toán (SePay/Card2K).
+- **Phase 3**: plugin Minecraft, các tính năng vương quốc/phe phái nâng cao.
